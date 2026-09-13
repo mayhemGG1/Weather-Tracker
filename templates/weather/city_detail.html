@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ city.name }}</h2>
+    <a href="{% url 'refresh_city' city.id %}" class="btn btn-outline-primary">Оновити погоду</a>
+</div>
+
+{% if records %}
+<canvas id="tempChart" height="80"></canvas>
+{% endif %}
+
+<table class="table mt-4">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Температура</th>
+            <th>Опис</th>
+            <th>Вологість</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.fetched_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ record.temperature }}°C</td>
+            <td>{{ record.description }}</td>
+            <td>{{ record.humidity }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if records %}
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_temps|json_script:"chart-temps" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = JSON.parse(document.getElementById('chart-labels').textContent);
+    const temps = JSON.parse(document.getElementById('chart-temps').textContent);
+
+    new Chart(document.getElementById('tempChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Температура, °C',
+                data: temps,
+                borderColor: '#0d6efd',
+                tension: 0.3,
+                fill: false,
+            }]
+        },
+        options: {
+            responsive: true,
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

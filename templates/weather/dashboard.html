@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Мої міста</h2>
+    <a href="{% url 'add_city' %}" class="btn btn-primary">+ Додати місто</a>
+</div>
+
+{% if cities %}
+    <div class="row">
+        {% for city in cities %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ city.name }}</h5>
+                        {% with city.records.first as latest %}
+                            {% if latest %}
+                                <p class="card-text">
+                                    {{ latest.temperature }}°C, {{ latest.description }}<br>
+                                    <small class="text-muted">Вологість: {{ latest.humidity }}%</small>
+                                </p>
+                            {% else %}
+                                <p class="card-text text-muted">Даних поки немає</p>
+                            {% endif %}
+                        {% endwith %}
+                        <a href="{% url 'city_detail' city.id %}" class="btn btn-outline-secondary btn-sm">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Ти ще не додав жодного міста.</p>
+{% endif %}
+{% endblock %}
