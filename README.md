@@ -15,7 +15,7 @@ Django-додаток для відстеження погоди в обрани
 ## Стек
 
 - Python 3, Django
-- SQLite (стандартна база Django, для продакшену можна замінити на PostgreSQL)
+- SQLite
 - requests — для запитів до OpenWeatherMap
 - Bootstrap 5 — верстка
 - Chart.js — графік температури
