@@ -44,7 +44,7 @@ weathertrack/
 1. Клонуйте репозиторій і перейдіть у папку проекту:
 
 ```bash
-git clone <посилання-на-репозиторій>
+git clone https://github.com/mayhemGG1/Weather-Tracker
 cd weathertrack
 ```
 
