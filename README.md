@@ -45,7 +45,7 @@ weathertrack/
 
 ```bash
 git clone https://github.com/mayhemGG1/Weather-Tracker
-cd weathertrack
+cd Weather-Tracker
 ```
 
 2. Створіть і активуйте віртуальне середовище:
